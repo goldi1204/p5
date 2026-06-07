@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>나의 p5.js 작품 모음</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Poppins:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="hero">
+    <p class="kicker">CREATIVE CODING · p5.js PORTFOLIO</p>
+    <h1>나의 p5.js 작품 모음</h1>
+    <p class="subtitle">
+      같은 장면을 <strong>정적 드로잉</strong>으로, 다시 <strong>움직이는 인터랙션</strong>으로.<br />
+      왼쪽은 정지된 그림, 오른쪽은 살아 움직이는 버전입니다. 클릭 없이 바로 감상하세요.
+    </p>
+  </header>
+
+  <main id="projects">
+
+    <!-- 1행 1열: 과제 1 (정적) -->
+    <article class="card">
+      <div class="card__bar">
+        <span class="tag tag--static">STATIC</span>
+        <span class="card__no">과제 1</span>
+      </div>
+      <div class="cell">
+        <iframe src="sample1/index.html" loading="lazy" title="과제 1 - 밤하늘 풍경 (정적)"></iframe>
+      </div>
+      <div class="card__caption">
+        <h2>별이 내리는 밤</h2>
+        <p>도형으로 그린 밤 풍경 — 별똥별, 태양과 달, 산과 빌딩을 정지된 한 장면에 담았습니다.</p>
+      </div>
+    </article>
+
+    <!-- 1행 2열: 과제 4 (동적) -->
+    <article class="card">
+      <div class="card__bar">
+        <span class="tag tag--motion">MOTION</span>
+        <span class="card__no">과제 4</span>
+      </div>
+      <div class="cell">
+        <iframe src="sample4/index.html" loading="lazy" title="과제 4 - 밤하늘 애니메이션 (동적)"></iframe>
+      </div>
+      <div class="card__caption">
+        <h2>살아 움직이는 밤</h2>
+        <p>과제 1에 생명을 불어넣었습니다 — 흐르는 별똥별, 색이 변하며 맥동하는 태양, 회전하는 도형, 반짝이는 별.</p>
+      </div>
+    </article>
+
+    <!-- 2행 1열: 과제 2 (정적) -->
+    <article class="card">
+      <div class="card__bar">
+        <span class="tag tag--static">STATIC</span>
+        <span class="card__no">과제 2</span>
+      </div>
+      <div class="cell">
+        <iframe src="sample2/index.html" loading="lazy" title="과제 2 - 인물 초상 (정적)"></iframe>
+      </div>
+      <div class="card__caption">
+        <h2>선글라스 낀 그녀</h2>
+        <p>곡선과 도형으로 완성한 인물 초상 — 머리카락, 선글라스, 귀걸이까지 디테일을 살린 정적 일러스트.</p>
+      </div>
+    </article>
+
+    <!-- 2행 2열: 과제 3 (동적) -->
+    <article class="card">
+      <div class="card__bar">
+        <span class="tag tag--motion">MOTION</span>
+        <span class="card__no">과제 3</span>
+      </div>
+      <div class="cell">
+        <iframe src="sample3/index.html" loading="lazy" title="과제 3 - 인물 인터랙션 (동적)"></iframe>
+      </div>
+      <div class="card__caption">
+        <h2>눈을 맞추는 그녀</h2>
+        <p>마우스를 따라 눈동자가 움직이고, 클릭하면 볼이 발그레.
+          <span class="hint">키 <kbd>G</kbd> 선글라스 · <kbd>Space</kbd> 입 모양</span>
+        </p>
+      </div>
+    </article>
+
+  </main>
+
+  <footer class="site-foot">
+    <p>Made with <span class="heart">♥</span> &amp; p5.js · 정적 → 동적, 네 개의 장면</p>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,209 @@
+/* ===== 기본 리셋 ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg-0: #070b18;
+  --bg-1: #0d1326;
+  --card: rgba(255, 255, 255, 0.045);
+  --card-border: rgba(255, 255, 255, 0.10);
+  --text: #eef1f8;
+  --muted: #9aa3bd;
+  --accent: #ffd166;
+  --static: #6ee7ff;
+  --motion: #ff8fab;
+  --radius: 18px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  min-height: 100vh;
+  color: var(--text);
+  font-family: "Gowun Dodum", "Apple SD Gothic Neo", sans-serif;
+  background:
+    radial-gradient(1100px 600px at 15% -10%, rgba(110, 231, 255, 0.10), transparent 60%),
+    radial-gradient(1000px 560px at 110% 10%, rgba(255, 143, 171, 0.10), transparent 55%),
+    linear-gradient(180deg, var(--bg-1), var(--bg-0));
+  background-attachment: fixed;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 48px 20px 24px;
+}
+
+/* ===== 헤더 ===== */
+.hero {
+  text-align: center;
+  max-width: 720px;
+  margin-bottom: 40px;
+  animation: rise 0.8s ease both;
+}
+
+.kicker {
+  font-family: "Poppins", sans-serif;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  font-size: 0.72rem;
+  color: var(--accent);
+  margin-bottom: 14px;
+  opacity: 0.9;
+}
+
+.hero h1 {
+  font-family: "Poppins", "Gowun Dodum", sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.9rem, 5vw, 3rem);
+  line-height: 1.15;
+  background: linear-gradient(100deg, #ffffff 10%, var(--static) 45%, var(--motion) 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 18px;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: clamp(0.92rem, 2.2vw, 1.05rem);
+  line-height: 1.75;
+}
+
+.subtitle strong { color: var(--text); font-weight: 700; }
+
+/* ===== 2 x 2 그리드 ===== */
+#projects {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  width: 100%;
+  max-width: 920px;
+}
+
+/* ===== 카드 ===== */
+.card {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+  transition: transform 0.35s cubic-bezier(.2,.7,.2,1), box-shadow 0.35s, border-color 0.35s;
+  display: flex;
+  flex-direction: column;
+  animation: rise 0.8s ease both;
+}
+.card:nth-child(1) { animation-delay: 0.05s; }
+.card:nth-child(2) { animation-delay: 0.14s; }
+.card:nth-child(3) { animation-delay: 0.23s; }
+.card:nth-child(4) { animation-delay: 0.32s; }
+
+.card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(255, 255, 255, 0.22);
+  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.5);
+}
+
+/* 카드 상단 바 (뱃지 + 과제번호) */
+.card__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+}
+
+.card__no {
+  font-family: "Poppins", sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text);
+  letter-spacing: 0.02em;
+}
+
+.tag {
+  font-family: "Poppins", sans-serif;
+  font-weight: 700;
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.tag--static { color: var(--static); background: rgba(110, 231, 255, 0.12); border: 1px solid rgba(110, 231, 255, 0.35); }
+.tag--motion { color: var(--motion); background: rgba(255, 143, 171, 0.12); border: 1px solid rgba(255, 143, 171, 0.35); }
+
+/* 작품 미리보기 영역 — 캔버스(600x400 = 3:2) 비율 유지 */
+.cell {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  background: #0d1326;
+  overflow: hidden;
+  border-top: 1px solid var(--card-border);
+  border-bottom: 1px solid var(--card-border);
+}
+
+.cell iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
+/* 카드 설명 */
+.card__caption {
+  padding: 16px 18px 20px;
+}
+
+.card__caption h2 {
+  font-size: 1.08rem;
+  font-weight: 700;
+  margin-bottom: 7px;
+}
+
+.card__caption p {
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.65;
+}
+
+.hint { display: block; margin-top: 6px; color: var(--accent); font-size: 0.8rem; }
+
+kbd {
+  font-family: "Poppins", sans-serif;
+  font-size: 0.72rem;
+  background: rgba(255, 255, 255, 0.10);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  padding: 1px 6px;
+  color: var(--text);
+}
+
+/* ===== 푸터 ===== */
+.site-foot {
+  margin-top: 40px;
+  color: var(--muted);
+  font-size: 0.82rem;
+  text-align: center;
+}
+.heart { color: var(--motion); }
+
+/* ===== 애니메이션 ===== */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== 반응형: 모바일에서는 1열 ===== */
+@media (max-width: 680px) {
+  #projects { grid-template-columns: 1fr; max-width: 460px; }
+  body { padding-top: 32px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, .card { animation: none !important; transition: none !important; }
+}
